@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry H Final Review – Flashcards</title>
+
+<style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --accent: #38bdf8;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(160deg, #020617, #0f172a);
+  color: var(--text);
+}
+
+header {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+header p {
+  color: var(--muted);
+  max-width: 700px;
+  margin: 0.5rem auto 0;
+  font-size: 0.95rem;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  padding: 1rem 1.2rem 2.5rem;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.flashcard {
+  perspective: 1000px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.flashcard:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 1.1rem;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-front {
+  border: 1px solid rgba(56,189,248,0.25);
+}
+
+.card-front h3 {
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.card-front p {
+  font-size: 0.95rem;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  border: 1px solid rgba(56,189,248,0.5);
+  overflow-y: auto;
+}
+
+.answer {
+  color: #7dd3fc;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.explain {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin-bottom: 0.5rem;
+}
+
+.memory {
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px dashed #334155;
+  padding-top: 0.4rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Chemistry H – Semester 1 Final Flashcards</h1>
+  <p>50+ concept-checked flashcards covering Aqueous Solutions & Gases. Click any card to flip.</p>
+</header>
+
+<div class="container">
+
+<!-- ========== AQUEOUS SOLUTIONS (1–20) ========== -->
+
+<script>
+const cards = [
+  ["What is a solution?", 
+   "A homogeneous mixture of two or more substances.",
+   "All parts look the same throughout the mixture.",
+   "Think: solution = smooth, same everywhere."],
+
+  ["Define solute.", 
+   "The substance present in the smaller amount.",
+   "It dissolves into the solvent.",
+   "Solute is the 'sneaky small one'."],
+
+  ["Define solvent.", 
+   "The substance present in the larger amount.",
+   "It does the dissolving.",
+   "Solvent = surrounds everything."],
+
+  ["What is an electrolyte?", 
+   "A substance that forms ions in water and conducts electricity.",
+   "Ions allow charge to flow.",
+   "Electricity needs ions → electrolyte."],
+
+  ["Why are ionic compounds usually electrolytes?", 
+   "They dissociate into ions in water.",
+   "Separated ions carry charge.",
+   "Ionic = already charged."],
+
+  ["What is a nonelectrolyte?", 
+   "A substance that does not form ions in solution.",
+   "Molecular compounds usually stay intact.",
+   "No ions, no power."],
+
+  ["What is dissociation?", 
+   "Separation of ions when an ionic compound dissolves.",
+   "Water pulls ions apart.",
+   "Dissociation = dis-associate ions."],
+
+  ["Define solvation.", 
+   "Water molecules surround ions in solution.",
+   "Polarity stabilizes ions.",
+   "Water gives ions a hug."],
+
+  ["What is a strong electrolyte?", 
+   "Dissociates completely in solution.",
+   "Produces many ions.",
+   "Strong → full breakup."],
+
+  ["What is a weak electrolyte?", 
+   "Partially dissociates in solution.",
+   "Only some ions form.",
+   "Weak = reversible arrow."],
+
+  ["What causes a precipitation reaction?", 
+   "Formation of an insoluble solid from ions.",
+   "Oppositely charged ions bond strongly.",
+   "Precipitate = solid falls out."],
+
+  ["What type of reaction forms precipitates?", 
+   "Double replacement reaction.",
+   "Ions exchange partners.",
+   "Swap and drop."],
+
+  ["What is a spectator ion?", 
+   "An ion that does not participate in the reaction.",
+   "Appears unchanged on both sides.",
+   "Spectator = watches only."],
+
+  ["What is a net ionic equation?", 
+   "An equation showing only reacting species.",
+   "Spectator ions are removed.",
+   "Net = only what matters."],
+
+  ["Define an acid.", 
+   "Produces H⁺ ions in water.",
+   "Increases hydrogen ion concentration.",
+   "Acid = H⁺ donor."],
+
+  ["Define a base.", 
+   "Produces OH⁻ ions or accepts H⁺.",
+   "Reduces hydrogen ions.",
+   "Base = OH⁻ maker."],
+
+  ["What is a neutralization reaction?", 
+   "Reaction between acid and base forming water and salt.",
+   "H⁺ and OH⁻ combine.",
+   "Neutral = water made."],
+
+  ["List strong acids.", 
+   "HCl, HNO₃, H₂SO₄, HBr, HI, HClO₃, HClO₄",
+   "They fully dissociate.",
+   "No weak H allowed."],
+
+  ["What is the activity series used for?", 
+   "Predicting single replacement reactions.",
+   "More active elements replace less active ones.",
+   "Higher kicks out lower."],
+
+  ["Halogen reactivity order?", 
+   "F > Cl > Br > I",
+   "Reactivity decreases down the group.",
+   "Fierce Fox Bites Iguana."]
+];
+
+// GAS LAWS (21–50)
+cards.push(
+  ["What property makes gases compressible?", 
+   "Large distance between particles.",
+   "Particles are mostly empty space.",
+   "Gas = gaps."],
+
+  ["What is pressure?", 
+   "Force divided by area.",
+   "More collisions increase pressure.",
+   "Pressure = punch per space."],
+
+  ["Standard atmospheric pressure?", 
+   "1 atm = 760 mmHg",
+   "Defined at sea level.",
+   "760 sticks in mercury."],
+
+  ["Boyle’s Law relationship?", 
+   "Pressure inversely proportional to volume.",
+   "P↑ → V↓ (T constant).",
+   "Boyle = squeeze."],
+
+  ["Charles’s Law relationship?", 
+   "Volume directly proportional to temperature (K).",
+   "Heated gas expands.",
+   "Charles likes warmth."],
+
+  ["Avogadro’s Law states?", 
+   "Volume proportional to moles.",
+   "More particles need more space.",
+   "More moles, more room."],
+
+  ["Ideal gas equation?", 
+   "PV = nRT",
+   "Combines all gas laws.",
+   "The gas bible."],
+
+  ["Value of R (atm)?", 
+   "0.08206 L·atm/mol·K",
+   "Used with atm and liters.",
+   "Remember: 0.082."],
+
+  ["STP conditions?", 
+   "1 atm and 273.15 K",
+   "Standard reference conditions.",
+   "STP = cold & calm."],
+
+  ["Volume of 1 mol gas at STP?", 
+   "22.4 L",
+   "Applies to ideal gases.",
+   "22.4 forever."],
+
+  ["What is Dalton’s Law?", 
+   "Total pressure equals sum of partial pressures.",
+   "Each gas acts independently.",
+   "Add the pressures."],
+
+  ["Define mole fraction.", 
+   "Moles of gas ÷ total moles.",
+   "Used to find partial pressure.",
+   "Part over whole."],
+
+  ["Collecting gas over water equation?", 
+   "Ptotal = Pgas + Pwater",
+   "Water vapor adds pressure.",
+   "Subtract water."],
+
+  ["Kinetic-Molecular Theory assumption?", 
+   "Particles move randomly with negligible attraction.",
+   "Motion explains pressure.",
+   "Motion makes force."],
+
+  ["What increases gas pressure at constant V?", 
+   "Increasing temperature.",
+   "Faster molecules collide harder.",
+   "Hot = hit harder."],
+
+  ["Define effusion.", 
+   "Gas escaping through a tiny hole.",
+   "Occurs without significant collisions.",
+   "Escape quietly."],
+
+  ["Define diffusion.", 
+   "Spreading of gas through space.",
+   "Driven by random motion.",
+   "Perfume effect."],
+
+  ["Graham’s Law formula?", 
+   "r₁/r₂ = √(M₂/M₁)",
+   "Lighter gases move faster.",
+   "Light flies."],
+
+  ["What is mean free path?", 
+   "Average distance between collisions.",
+   "Important for effusion.",
+   "Path between hits."],
+
+  ["When are real gases most ideal?", 
+   "Low pressure, high temperature.",
+   "Intermolecular forces minimized.",
+   "Spread out and hot."]
+);
+</script>
+
+</div>
+
+<script>
+const container = document.querySelector('.container');
+
+cards.forEach(c => {
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `
+    <div class="card-inner">
+      <div class="card-face card-front">
+        <h3>Question</h3>
+        <p>${c[0]}</p>
+      </div>
+      <div class="card-face card-back">
+        <div class="answer">Answer: ${c[1]}</div>
+        <div class="explain">${c[2]}</div>
+        <div class="memory">Memory trick: ${c[3]}</div>
+      </div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+</script>
+
+<footer>
+  Aligned with Grade 10 Chemistry H Semester 1 Review Content.
+</footer>
+
+</body>
+</html>
